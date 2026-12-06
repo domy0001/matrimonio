@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coordinate per bonifico</title>
+<style>
+  body { font-family: sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+  .campo { margin: 24px 0; }
+  .etichetta { color: #666; font-size: 14px; }
+  .valore { font-size: 18px; word-break: break-all; margin: 6px 0 10px; }
+  button { padding: 8px 14px; font-size: 16px; }
+</style>
+</head>
+<body>
+<h2>Coordinate per bonifico</h2>
+
+<div class="campo">
+  <div class="etichetta">Intestatario</div>
+  <div class="valore" id="nome">Mario Rossi</div>
+  <button onclick="copia('nome')">Copia</button>
+</div>
+
+<div class="campo">
+  <div class="etichetta">IBAN</div>
+  <div class="valore" id="iban">IT60X0542811101000000123456</div>
+  <button onclick="copia('iban')">Copia</button>
+</div>
+
+<script>
+  function copia(id) {
+    const testo = document.getElementById(id).textContent.trim();
+    navigator.clipboard.writeText(testo).then(() => alert("Copiato: " + testo));
+  }
+</script>
+</body>
+</html>
